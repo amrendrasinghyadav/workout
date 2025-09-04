@@ -1,0 +1,87 @@
+<!doctype html>
+<html>
+    <head>
+        <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
+        <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+    </head>
+
+    <body style="margin: 0; overflow: hidden;">
+        <a-scene
+            vr-mode-ui="enabled: false;"
+            renderer="logarithmicDepthBuffer: true;"
+            arjs="trackingMethod: best; sourceType: webcam; debugUIEnabled: false;"
+            embedded
+        >
+            <a-assets>
+                <video
+                    id="arm-video-asset"
+                    src="assets/arm-workout.mp4"
+                    loop="true"
+                    playsinline
+                    webkit-playsinline
+                ></video>
+                <video
+                    id="chest-video-asset"
+                    src="assets/chest-workout.mp4"
+                    loop="true"
+                    playsinline
+                    webkit-playsinline
+                ></video>
+            </a-assets>
+
+            <a-marker
+                id="arm-marker"
+                type="pattern"
+                url="assets/arm-marker.patt"
+            >
+                <a-video
+                    src="#arm-video-asset"
+                    width="1.6"
+                    height="0.9"
+                    rotation="-90 0 0"
+                ></a-video>
+            </a-marker>
+
+            <a-marker
+                id="chest-marker"
+                type="pattern"
+                url="assets/chest-marker.patt"
+            >
+                <a-video
+                    src="#chest-video-asset"
+                    width="1.6"
+                    height="0.9"
+                    rotation="-90 0 0"
+                ></a-video>
+            </a-marker>
+
+            <a-entity camera></a-entity>
+        </a-scene>
+
+        <script>
+            window.addEventListener('load', () => {
+                // --- Code for the Arm Marker ---
+                const armMarker = document.querySelector("#arm-marker");
+                const armVideo = document.querySelector("#arm-video-asset");
+
+                armMarker.addEventListener('markerFound', () => {
+                    armVideo.play();
+                });
+                armMarker.addEventListener('markerLost', () => {
+                    armVideo.pause();
+                });
+
+                // --- Code for the Chest Marker ---
+                const chestMarker = document.querySelector("#chest-marker");
+                const chestVideo = document.querySelector("#chest-video-asset");
+
+                chestMarker.addEventListener('markerFound', () => {
+                    chestVideo.play();
+                });
+                chestMarker.addEventListener('markerLost', () => {
+                    chestVideo.pause();
+                });
+            });
+        </script>
+    </body>
+</html>
